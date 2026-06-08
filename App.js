@@ -1,26 +1,42 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator }
-  from '@react-navigation/native-stack';
-import PantallaReproductor from './Pantallas/PantallaReproductor.js';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+import PantallaInicio from './Pantallas/PantallaInicio';
+import PantallaReproductor from './Pantallas/PantallaReproductor';
+import PantallaVideo from './Pantallas/PantallaVideo';
 
 const Pila = createNativeStackNavigator();
 
-export default function Aplicacion() {
+export default function App() {
   return (
     <NavigationContainer>
-      <Pila.Navigator
-        screenOptions={{
-          headerStyle:      { backgroundColor: '#2D2D2D' },
-          headerTintColor:  '#FFFFFF',
-          headerTitleStyle: { fontWeight: 'bold' },
-        }}
-      >
+      <Pila.Navigator>
+
         <Pila.Screen
-          name='Reproductor'
-          component={PantallaReproductor}
-          options={{ title: 'Reproductor de Musica' }}
+          name="Inicio"
+          component={PantallaInicio}
+          options={{
+            title: 'Menú Principal',
+          }}
         />
+
+        <Pila.Screen
+          name="Audio"
+          component={PantallaReproductor}
+          options={{
+            title: 'Reproductor de Audio',
+          }}
+        />
+
+        <Pila.Screen
+          name="Video"
+          component={PantallaVideo}
+          options={{
+            title: 'Reproductor de Video',
+          }}
+        />
+
       </Pila.Navigator>
     </NavigationContainer>
   );
